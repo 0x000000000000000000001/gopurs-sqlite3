@@ -1,0 +1,70 @@
+package:
+  name: sqlite3
+  dependencies:
+    - aff
+    - foreign
+    - maybe
+    - prelude
+  test:
+    main: Test.Main
+    dependencies:
+      - arrays
+      - assert
+      - avar
+      - console
+      - effect
+      - either
+      - exceptions
+      - transformers
+workspace:
+  packageSet:
+    registry: 77.7.0
+  extraPackages:
+    aff:
+      path: "../gopurs-aff"
+    arrays:
+      path: "../gopurs-arrays"
+    assert:
+      path: "../gopurs-assert"
+    avar:
+      path: "../gopurs-avar"
+    console:
+      path: "../gopurs-console"
+    datetime:
+      path: "../gopurs-datetime"
+    effect:
+      path: "../gopurs-effect"
+    enums:
+      path: "../gopurs-enums"
+    exceptions:
+      path: "../gopurs-exceptions"
+    foldable-traversable:
+      path: "../gopurs-foldable-traversable"
+    foreign:
+      path: "../gopurs-foreign"
+    foreign-object:
+      path: "../gopurs-foreign-object"
+    functions:
+      path: "../gopurs-functions"
+    integers:
+      path: "../gopurs-integers"
+    lazy:
+      path: "../gopurs-lazy"
+    nullable:
+      path: "../gopurs-nullable"
+    numbers:
+      path: "../gopurs-numbers"
+    partial:
+      path: "../gopurs-partial"
+    prelude:
+      path: "../gopurs-prelude"
+    refs:
+      path: "../gopurs-refs"
+    st:
+      path: "../gopurs-st"
+    strings:
+      path: "../gopurs-strings"
+    unfoldable:
+      path: "../gopurs-unfoldable"
+    unsafe-coerce:
+      path: "../gopurs-unsafe-coerce"

@@ -1,0 +1,4 @@
+.spago/
+output/
+.cache/
+node_modules/

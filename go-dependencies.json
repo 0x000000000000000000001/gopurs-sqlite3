@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "require": {
+    "modernc.org/sqlite": "v1.34.5",
+    "modernc.org/libc": "v1.55.3"
+  }
+}
