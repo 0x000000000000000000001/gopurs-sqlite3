@@ -1,13 +1,9 @@
 # gopurs-sqlite3
 
-SQLite for PureScript applications compiled by gopurs. Operations return `Aff`,
-use native Go database handles and propagate Go errors through the FFI bridge.
-The implementation uses `database/sql` with the pure Go `modernc.org/sqlite`
-driver; no C compiler or separately installed SQLite library is required.
+SQLite for gopurs, with `Aff` operations and the pure Go `modernc.org/sqlite`
+driver. No C compiler or separate SQLite installation is needed.
 
-The [Task list API example](../gopurs/examples/task-list-api/README.md) combines this port with
-PureScript routing and JSON decoding, a native HTTP transport, and a persistence
-test against the compiled executable.
+For a complete application, see the [Task list API example](../gopurs/examples/task-list-api/README.md).
 
 ## Use
 
@@ -51,12 +47,19 @@ node ../gopurs/bin/gopurs.js --main Main
 
 The helper reads `go-dependencies.json` without replacing application-managed
 `go.mod` or `go.sum`. Commit those generated module files when distributing an
-application. SQLite is pinned to `modernc.org/sqlite v1.34.5` and its matching
+application.
+
+<details>
+<summary>Driver versions and platform qualification</summary>
+
+SQLite is pinned to `modernc.org/sqlite v1.34.5` and its matching
 `modernc.org/libc v1.55.3`; the native tests also use `go.mod` and `go.sum` in this
 checkout. The pinned driver declares Go 1.21, while this port declares Go 1.22.
 Its upstream platform list includes gopurs's Linux amd64/arm64 and macOS arm64
 targets. Native execution is qualified on the host running the tests; cross
 compilation alone does not qualify execution on another platform.
+
+</details>
 
 ## SQL values
 
@@ -124,6 +127,9 @@ is the unit for rollback. Commit is a finalization operation and cannot promise
 to undo a commit that already won a cancellation race. Keep acquisition and
 release inside the provided bracket helpers when cancellation matters.
 
+<details>
+<summary>Maintainer reference: validation commands and coverage</summary>
+
 ## Validation
 
 From the development checkout, with the typed compiler and the gopurs JavaScript
@@ -150,3 +156,5 @@ The transaction and parameter scenarios were informed by
 [`i-am-the-slime/go-ffi`](https://github.com/i-am-the-slime/go-ffi), with a new
 implementation using gopurs's typed FFI contracts. Driver documentation and
 license: [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite).
+
+</details>
