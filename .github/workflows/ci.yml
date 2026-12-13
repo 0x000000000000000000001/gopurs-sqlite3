@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Check Go formatting
+        run: |
+          unformatted=$(gofmt -l src test 2>/dev/null || true)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted Go files:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install PureScript and Spago
+        run: npm install -g purescript@0.15.15 spago@1.0.3
+
+      - name: Install gopurs
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/0x000000000000000000001/gopurs/main/install.sh | GOPURS_INSTALL_DIR="$HOME/.local/bin" sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout sibling gopurs dependencies
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          from collections import deque
+
+          owner = "0x000000000000000000001"
+          parent = os.path.dirname(os.getcwd())
+          root_name = os.path.basename(os.getcwd())
+          seen = {root_name}
+          queue = deque([os.getcwd()])
+          pattern = re.compile(r"path:\s*[\"']?\.\./(gopurs-[a-z0-9-]+)[\"']?")
+
+          while queue:
+            repo_dir = queue.popleft()
+            spago = os.path.join(repo_dir, "spago.yaml")
+            if not os.path.isfile(spago):
+              continue
+            text = open(spago, encoding="utf-8").read()
+            for dep in sorted(set(pattern.findall(text))):
+              if dep in seen:
+                continue
+              seen.add(dep)
+              target = os.path.join(parent, dep)
+              if not os.path.isdir(target):
+                subprocess.run(
+                  ["git", "clone", "--depth", "1", f"https://github.com/{owner}/{dep}.git", target],
+                  check=True,
+                )
+              queue.append(target)
+          PY
+
+      - name: Run tests (Release)
+        run: ./bin/test
+
+      - name: Run tests (Dev)
+        run: ./bin/test --dev

@@ -48,7 +48,7 @@ var memoryID atomic.Uint64
 func OpenImpl(ctx context.Context, path string) (*Database, func(), error) {
 	memory := path == ":memory:"
 	if memory {
-		path = "file:gopurs-memory-" + strconv.FormatUint(memoryID.Add(1), 10) + "?mode=memory&cache=shared"
+		path = "file:sqlite-memory-" + strconv.FormatUint(memoryID.Add(1), 10) + "?mode=memory&cache=shared"
 	}
 	db, err := sql.Open("sqlite", path)
 	if err != nil {

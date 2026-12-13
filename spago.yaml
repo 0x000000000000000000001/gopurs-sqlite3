@@ -12,13 +12,16 @@ package:
       - assert
       - avar
       - console
+      - datetime
       - effect
       - either
       - exceptions
+      - numbers
       - transformers
+
 workspace:
   packageSet:
-    registry: 77.7.0
+    registry: 77.10.1
   extraPackages:
     aff:
       path: "../gopurs-aff"
@@ -42,18 +45,16 @@ workspace:
       path: "../gopurs-foldable-traversable"
     foreign:
       path: "../gopurs-foreign"
-    foreign-object:
-      path: "../gopurs-foreign-object"
     functions:
       path: "../gopurs-functions"
     integers:
       path: "../gopurs-integers"
     lazy:
       path: "../gopurs-lazy"
-    nullable:
-      path: "../gopurs-nullable"
     numbers:
       path: "../gopurs-numbers"
+    ordered-collections:
+      path: "../gopurs-ordered-collections"
     partial:
       path: "../gopurs-partial"
     prelude:
